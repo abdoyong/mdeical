@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دوائي الذكي - مساعد الأدوية الذكي</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="app-header">
+        <div class="header-content">
+            <h1 class="app-title">دوائي الذكي</h1>
+            <div class="header-info">
+                <span class="patient-name">أحمد محمد</span>
+                <span class="current-time" id="currentTime"></span>
+            </div>
+            <button class="emergency-btn" onclick="handleEmergency()">
+                🚨 طوارئ
+            </button>
+        </div>
+    </header>
+
+    <!-- Main App Container -->
+    <div class="app-container">
+        <!-- Navigation -->
+        <nav class="main-nav">
+            <button class="nav-btn active" data-view="dashboard">الرئيسية</button>
+            <button class="nav-btn" data-view="schedule">جدول الأدوية</button>
+            <button class="nav-btn" data-view="voice">الأوامر الصوتية</button>
+            <button class="nav-btn" data-view="dispenser">الموزع الذكي</button>
+            <button class="nav-btn" data-view="family">لوحة الأسرة</button>
+        </nav>
+
+        <!-- Dashboard View -->
+        <div id="dashboard" class="view active">
+            <div class="dashboard-grid">
+                <!-- Next Medication Card -->
+                <div class="card large-card next-medication">
+                    <div class="card-header">
+                        <h2>الدواء التالي</h2>
+                        <div class="countdown" id="nextMedCountdown">في خلال 15 دقيقة</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="medication-info">
+                            <div class="pill-visual blue oval"></div>
+                            <div class="med-details">
+                                <h3>ميتفورمين</h3>
+                                <p class="dosage">500mg</p>
+                                <p class="instructions">قبل الطعام بنصف ساعة</p>
+                            </div>
+                        </div>
+                        <div class="time-display">2:00 ظهراً</div>
+                    </div>
+                </div>
+
+                <!-- Today's Progress -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>تقدم اليوم</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="progress-circle">
+                            <div class="circle" data-percentage="50">
+                                <span class="percentage">50%</span>
+                            </div>
+                        </div>
+                        <div class="progress-text">
+                            <p>تم أخذ 3 من 6 جرعات</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Voice Assistant -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>المساعد الصوتي</h2>
+                    </div>
+                    <div class="card-body">
+                        <button class="voice-btn" onclick="activateVoice()">
+                            🎤 اضغط للتحدث
+                        </button>
+                        <div class="voice-status" id="voiceStatus">اضغط الزر وقل أمرك</div>
+                    </div>
+                </div>
+
+                <!-- Emergency Contact -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>جهة الاتصال</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="contact-info">
+                            <h3>فاطمة أحمد</h3>
+                            <p>ابنة</p>
+                            <button class="btn btn--primary" onclick="callContact()">
+                                📞 اتصل الآن
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Schedule View -->
+        <div id="schedule" class="view">
+            <div class="schedule-container">
+                <div class="schedule-header">
+                    <h2>جدول أدوية اليوم</h2>
+                    <div class="date">الخميس، 25 سبتمبر 2025</div>
+                </div>
+                
+                <div class="timeline">
+                    <div class="time-slot completed">
+                        <div class="time">8:00 ص</div>
+                        <div class="medications">
+                            <div class="med-item taken">
+                                <div class="pill-visual white round"></div>
+                                <span>أسبرين 100mg</span>
+                                <span class="status">✓ تم</span>
+                            </div>
+                            <div class="med-item taken">
+                                <div class="pill-visual blue oval"></div>
+                                <span>ميتفورمين 500mg</span>
+                                <span class="status">✓ تم</span>
+                            </div>
+                            <div class="med-item taken">
+                                <div class="pill-visual red round"></div>
+                                <span>أملوديبين 5mg</span>
+                                <span class="status">✓ تم</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="time-slot current">
+                        <div class="time">2:00 ظ</div>
+                        <div class="medications">
+                            <div class="med-item pending">
+                                <div class="pill-visual blue oval"></div>
+                                <span>ميتفورمين 500mg</span>
+                                <span class="status">⏳ قريباً</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="time-slot">
+                        <div class="time">8:00 م</div>
+                        <div class="medications">
+                            <div class="med-item">
+                                <div class="pill-visual white round"></div>
+                                <span>أسبرين 100mg</span>
+                                <span class="status">⏰ مجدول</span>
+                            </div>
+                            <div class="med-item">
+                                <div class="pill-visual blue oval"></div>
+                                <span>ميتفورمين 500mg</span>
+                                <span class="status">⏰ مجدول</span>
+                            </div>
+                            <div class="med-item">
+                                <div class="pill-visual yellow oval"></div>
+                                <span>أتورفاستاتين 20mg</span>
+                                <span class="status">⏰ مجدول</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Voice Interface View -->
+        <div id="voice" class="view">
+            <div class="voice-interface">
+                <div class="voice-header">
+                    <h2>المساعد الصوتي</h2>
+                    <div class="voice-animation" id="voiceAnimation">
+                        <div class="wave"></div>
+                        <div class="wave"></div>
+                        <div class="wave"></div>
+                    </div>
+                </div>
+
+                <div class="voice-controls">
+                    <button class="voice-btn large" id="voiceBtn" onclick="toggleVoice()">
+                        🎤 اضغط للتحدث
+                    </button>
+                    <div class="voice-text" id="voiceText">اضغط الزر وقل أمرك بالعربية</div>
+                </div>
+
+                <div class="commands-list">
+                    <h3>أوامر صوتية مفيدة:</h3>
+                    <div class="command-buttons">
+                        <button class="command-btn" onclick="simulateVoiceCommand('ما هو دوائي التالي؟')">
+                            ما هو دوائي التالي؟
+                        </button>
+                        <button class="command-btn" onclick="simulateVoiceCommand('هل أخذت دوائي؟')">
+                            هل أخذت دوائي؟
+                        </button>
+                        <button class="command-btn" onclick="simulateVoiceCommand('اتصل بابنتي')">
+                            اتصل بابنتي
+                        </button>
+                        <button class="command-btn" onclick="simulateVoiceCommand('عرض جدول الأدوية')">
+                            عرض جدول الأدوية
+                        </button>
+                        <button class="command-btn" onclick="simulateVoiceCommand('تنبيه طوارئ')">
+                            تنبيه طوارئ
+                        </button>
+                    </div>
+                </div>
+
+                <div class="voice-response" id="voiceResponse"></div>
+            </div>
+        </div>
+
+        <!-- Smart Dispenser View -->
+        <div id="dispenser" class="view">
+            <div class="dispenser-container">
+                <div class="dispenser-header">
+                    <h2>الموزع الذكي</h2>
+                    <div class="dispenser-status">
+                        <span class="status-indicator connected">متصل</span>
+                        <span class="battery-level">البطارية: 85%</span>
+                    </div>
+                </div>
+
+                <div class="dispenser-visual">
+                    <div class="dispenser-device">
+                        <div class="compartment" data-id="1">
+                            <div class="compartment-label">أسبرين</div>
+                            <div class="pill-count">12 حبة</div>
+                            <div class="compartment-status normal"></div>
+                        </div>
+                        <div class="compartment" data-id="2">
+                            <div class="compartment-label">ميتفورمين</div>
+                            <div class="pill-count">3 حبات</div>
+                            <div class="compartment-status low"></div>
+                        </div>
+                        <div class="compartment" data-id="3">
+                            <div class="compartment-label">أملوديبين</div>
+                            <div class="pill-count">15 حبة</div>
+                            <div class="compartment-status normal"></div>
+                        </div>
+                        <div class="compartment" data-id="4">
+                            <div class="compartment-label">أتورفاستاتين</div>
+                            <div class="pill-count">8 حبات</div>
+                            <div class="compartment-status normal"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dispenser-controls">
+                    <button class="btn btn--primary" onclick="testDispense()">
+                        اختبار الصرف
+                    </button>
+                    <button class="btn btn--secondary" onclick="refillReminder()">
+                        تذكير إعادة التعبئة
+                    </button>
+                </div>
+
+                <div class="dispense-log">
+                    <h3>سجل الصرف</h3>
+                    <div class="log-entry">
+                        <span class="time">8:00 ص</span>
+                        <span class="action">تم صرف: أسبرين، ميتفورمين، أملوديبين</span>
+                        <span class="status success">✓</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Family Dashboard View -->
+        <div id="family" class="view">
+            <div class="family-dashboard">
+                <div class="family-header">
+                    <h2>لوحة مراقبة الأسرة</h2>
+                    <div class="last-update">آخر تحديث: منذ دقيقتين</div>
+                </div>
+
+                <div class="adherence-summary">
+                    <div class="summary-card">
+                        <h3>اليوم</h3>
+                        <div class="adherence-circle" data-percentage="50">50%</div>
+                        <p>3 من 6 جرعات</p>
+                    </div>
+                    <div class="summary-card">
+                        <h3>هذا الأسبوع</h3>
+                        <div class="adherence-circle" data-percentage="85">85%</div>
+                        <p>18 من 42 جرعة</p>
+                    </div>
+                    <div class="summary-card">
+                        <h3>هذا الشهر</h3>
+                        <div class="adherence-circle" data-percentage="86">86%</div>
+                        <p>72 من 84 جرعة</p>
+                    </div>
+                </div>
+
+                <div class="alerts-section">
+                    <h3>التنبيهات</h3>
+                    <div class="alert-item warning">
+                        <span class="alert-icon">⚠️</span>
+                        <div class="alert-content">
+                            <p>مستوى منخفض من دواء الميتفورمين (3 حبات متبقية)</p>
+                            <small>منذ 30 دقيقة</small>
+                        </div>
+                    </div>
+                    <div class="alert-item info">
+                        <span class="alert-icon">ℹ️</span>
+                        <div class="alert-content">
+                            <p>تم أخذ الأدوية الصباحية بنجاح</p>
+                            <small>منذ 6 ساعات</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="family-controls">
+                    <button class="btn btn--primary" onclick="generateReport()">
+                        تقرير أسبوعي
+                    </button>
+                    <button class="btn btn--secondary" onclick="sendMessage()">
+                        إرسال رسالة تشجيع
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Medication Reminder Modal -->
+    <div id="reminderModal" class="modal hidden">
+        <div class="modal-content medication-reminder">
+            <div class="reminder-header">
+                <h2>🔔 وقت الدواء!</h2>
+            </div>
+            <div class="reminder-body">
+                <div class="medication-info">
+                    <div class="pill-visual blue oval large"></div>
+                    <div class="med-details">
+                        <h3>ميتفورمين</h3>
+                        <p class="dosage">500mg</p>
+                        <p class="instructions">قبل الطعام بنصف ساعة</p>
+                    </div>
+                </div>
+                <div class="reminder-actions">
+                    <button class="btn btn--primary large" onclick="markTaken()">
+                        ✓ تم أخذ الدواء
+                    </button>
+                    <button class="btn btn--secondary" onclick="snoozeReminder()">
+                        ⏰ تأجيل 10 دقائق
+                    </button>
+                    <button class="btn btn--outline" onclick="skipMedication()">
+                        تخطي هذه الجرعة
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Element for Voice Feedback -->
+    <audio id="reminderSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmEbBTyr4/LSgiABHmmq5NFiIxIMW6bi3J90GRITdNLrsp4VGBNOtuDgggAAHmee7ItXNx8QQqDI2IZqNA8gTJrI3IhOLx0OVaXl0VkqHQ0kW5bi6pJjDAAqXqPo3KdcJxtJm9vmq2ApB1+j5/DIWBEMZqfh2m8pHwtimdjlgWkYEwxzqujMgSYHHGCp4NZjJQUTdMHlq3I5BRJpueHJeSUFJIrR8L5kHAVCjNvqoF4YDVqm4dtlJh8LV4zg6pM3CRpZn9zulksLFHOr4Oqxcjc5ZYzR8L5kHAVCjNvqoF4YDVqm4dtlJh8LV4zg6pM3CRpZn9zulksLFHOr4Oqxcjc5..." type="audio/wav">
+    </audio>
+
+    <script src="app.js"></script>
+</body>
+</html>
